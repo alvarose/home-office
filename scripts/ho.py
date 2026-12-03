@@ -896,6 +896,15 @@ def wait_view(row: dict, state: str, now: datetime) -> dict:
     return view
 
 
+def feature_matches(name: str, wanted: str) -> bool:
+    """Whether a feature folder or a work label is the one `--feature` asks for (NN, NN-name or the
+    start of it). A bare number is a whole number: `105` is not `105b-name` nor `1050-name`."""
+    if not name.startswith(wanted):
+        return False
+    rest = name[len(wanted):]
+    return not (rest and re.fullmatch(r"\d+[a-z]?", wanted) and rest[0].isalnum())
+
+
 def wait_rows(data: dict, a, now: datetime) -> list:
     rows = [wait_view(r, "open", now) for r in data["tables"][0]["rows"]] + \
            [wait_view(r, "answered", now) for r in data["tables"][1]["rows"]]
@@ -904,7 +913,7 @@ def wait_rows(data: dict, a, now: datetime) -> list:
         if val:
             rows = [r for r in rows if r.get(key, "").lower() == val.lower()]
     if getattr(a, "feature", None):
-        rows = [r for r in rows if r.get("work", "").startswith(a.feature)]
+        rows = [r for r in rows if feature_matches(r.get("work", ""), a.feature)]
     if getattr(a, "since", None):
         rows = [r for r in rows if r.get("since", "")[:10] >= a.since]
     return rows
@@ -1402,7 +1411,7 @@ def cmd_drift(a) -> None:
     fdir = os.path.join(work, "features")
     names = sorted(os.listdir(fdir)) if os.path.isdir(fdir) else []
     if a.feature:
-        names = [n for n in names if n.startswith(a.feature)]
+        names = [n for n in names if feature_matches(n, a.feature)]
     for name in names:
         spath = os.path.join(fdir, name, "STATE.md")
         if not os.path.isfile(spath):
@@ -1464,7 +1473,7 @@ def cmd_drift(a) -> None:
                 add("stream_count", f"board says {m.group(1)} of {m.group(2)}, stream.md has {done_n} of {total} done",
                     "do not copy a stream's progress to the board: link stream.md", board_path, stream=sname)
     for name in sorted(set(on_board) - set(features)):
-        if not a.feature or name.startswith(a.feature):
+        if not a.feature or feature_matches(name, a.feature):
             add("board_unknown", "a board row links a feature folder with no STATE.md",
                 "remove the row or fix the link", board_path, feature=name)
     by_kind = {}

@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- **`--feature NN` is a whole number.** `drift` and `waiting list` filtered by prefix, so `--feature 105` also took `105b-name`.
+
 ## 0.4.2-pre.2 — 2026-12-03
 - **Features with a letter suffix (`105b-name`).** `board` did not recognise their rows, so every `board --write` added them again instead of replacing them; `drift`, the stream link, the TASK label and the scope hooks use the same pattern now.
 
