@@ -557,7 +557,7 @@ def feature_of(wt: str, task: str) -> str:
     branch = git(wt, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     if branch.startswith("feature/"):
         return branch[len("feature/"):]
-    m = re.match(r"^\s*(\d+-[^\s/]+)\s*/", task or "")
+    m = re.match(r"^\s*(\d+[a-z]?-[^\s/]+)\s*/", task or "")
     return m.group(1) if m else (task or branch or "unknown")
 
 
@@ -1337,7 +1337,7 @@ def cmd_maturity(a) -> None:
 # `drift` finds it; status shows it, close and task fix what they touched.
 STATUS_WORDS = ("planning", "executing", "review", "merging", "done", "parked")
 PARKED_WORDS = ("parked", "aplazada", "aplazado", "pausada", "pausado", "suspendue", "zurückgestellt")
-FEATURE_LINK_RE = re.compile(r"features/(\d{2,3}-[A-Za-z0-9._-]+)")
+FEATURE_LINK_RE = re.compile(r"features/(\d{2,3}[a-z]?-[A-Za-z0-9._-]+)")
 FRACTION_RE = re.compile(r"\b(\d+)\s*(?:of|de|sur|von|/)\s*(\d+)\b")
 
 
@@ -1665,7 +1665,7 @@ def cell_text(text: str, limit: int = 160) -> str:
 
 
 def stream_key(value: str):
-    m = re.search(r"streams/(\d{2,3}-[A-Za-z0-9._-]+)", value or "")
+    m = re.search(r"streams/(\d{2,3}[a-z]?-[A-Za-z0-9._-]+)", value or "")
     return m.group(1) if m else None
 
 

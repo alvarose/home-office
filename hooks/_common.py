@@ -703,7 +703,7 @@ def session_start(transcript_path: str):
 # ---------------------------------------------------------------- work folder and STATE.md
 
 WORK_RE = re.compile(r"^\s*work\s*:\s*['\"]?([^'\"#\s]+)", re.MULTILINE)
-FEATURE_RE = re.compile(r"^(\d+)(-\S+)?$")
+FEATURE_RE = re.compile(r"^(\d+[a-z]?)(-\S+)?$")
 
 
 def work_dir(config_path: str) -> str:

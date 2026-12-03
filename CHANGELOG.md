@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- **Features with a letter suffix (`105b-name`).** `board` did not recognise their rows, so every `board --write` added them again instead of replacing them; `drift`, the stream link, the TASK label and the scope hooks use the same pattern now.
+
 ## 0.4.2-pre.1 — 2026-11-28
 Six fixes from a review of the pilot's last week: sessions cut by context, a light resume start, hand-overs that do not try a start the app refuses, a scope guard that holds only its own session, one session per waiting row, and a board whose feature rows are generated. In the pilot week (36 feature sessions), every session started at ~80k tokens, spent ~18 tool calls and ~40k more before its first TASK, and was cut after four TASKs at 150–160k of a 260k cap: one feature took five sessions in 77 minutes, one of them seven minutes long.
 - **Cut by context.** New `limits.cut_at` (default 70, % of `limits.context_tokens`). In flow sessions the context hook says once, after an executor returns, that the planned cut point is reached; the conductor finishes the step in hand and cuts. `limits.tasks_per_session` is now a ceiling (template default 6). A session that runs out of TASKs before the cut goes on to the review and the close. Raise `tasks_per_session` in existing configs: a low value still cuts first.
