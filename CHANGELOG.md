@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.2-pre.2 — 2026-12-03
 - **Features with a letter suffix (`105b-name`).** `board` did not recognise their rows, so every `board --write` added them again instead of replacing them; `drift`, the stream link, the TASK label and the scope hooks use the same pattern now.
 
 ## 0.4.2-pre.1 — 2026-11-28
